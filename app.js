@@ -1,1 +1,12 @@
-window.addEventListener("DOMContentLoaded", () => {});
+import { loadMenu } from "./services/Order.js";
+import Store from "./services/Store.js";
+import Router from "./services/Router.js";
+
+window.app = {};
+app.store = Store;
+app.router = Router;
+
+window.addEventListener("DOMContentLoaded", () => {
+  app.router.init();
+  loadMenu();
+});
