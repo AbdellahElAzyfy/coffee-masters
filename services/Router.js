@@ -25,29 +25,30 @@ const Router = {
     let pageElement = null;
     switch (route) {
       case "/":
-        pageElement = document.createElement("h1");
-        pageElement.textContent = "Menu";
+        pageElement = document.createElement("menu-page");
         break;
 
       case "/order":
-        pageElement = document.createElement("h1");
-        pageElement.textContent = "Order";
+        pageElement = document.createElement("order-page");
         break;
 
       default:
         if (route.startsWith("/product-")) {
           const paramId = route.split("-")[1];
-          pageElement = document.createElement("h1");
-          pageElement.textContent = `Details of product ${paramId}`;
+          pageElement = document.createElement("details-page");
           pageElement.dataset.id = paramId;
         }
     }
 
     const main = document.querySelector("main");
-    main.innerHTML = "";
-    main.appendChild(pageElement);
-    window.scrollX = 0;
-    window.scrollY = 0;
+    if (pageElement) {
+      main.innerHTML = "";
+      main.appendChild(pageElement);
+      window.scrollX = 0;
+      window.scrollY = 0;
+    } else {
+      main.innerHTML = "<div class='error-route'>Oops, 404!</div>";
+    }
   },
 };
 
