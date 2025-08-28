@@ -36,7 +36,7 @@ This project is a web application for a coffee shop, built as part of Maximilian
 ### **Installation**
 
 1.  **Clone the repository:**
-    `git clone https://github.com/AbdellahElAzyfy/coffee-masters`
+    `git clone https://github.com/AbdellahElAzyfy/coffee-masters.git`
 2.  **Navigate to the project directory:**
     `cd coffee-masters`
 3.  **Install the dependencies:**
